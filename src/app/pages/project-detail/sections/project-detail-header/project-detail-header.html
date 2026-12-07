@@ -2,11 +2,36 @@
   <!-- Back to Projects -->
   <a
     routerLink="/projects"
-    class="cursor-pointer mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white"
+    class="mb-8 inline-flex cursor-pointer items-center gap-2 text-sm text-zinc-400 transition hover:text-white"
   >
     <lucide-icon [img]="ArrowLeft" [size]="16" />
     Back to Projects
   </a>
+
+  <!-- Project Status -->
+  @if (status()) {
+    <div class="mb-5">
+      <span
+        class="inline-flex shrink-0 items-center gap-2 text-xs font-medium"
+        [ngClass]="{
+          'text-emerald-400': status() === 'Completed',
+          'text-blue-400': status() === 'In Progress',
+          'text-zinc-400': status() === 'On Hold',
+        }"
+      >
+        <span
+          class="h-1.5 w-1.5 rounded-full"
+          [ngClass]="{
+            'bg-emerald-400': status() === 'Completed',
+            'bg-blue-400': status() === 'In Progress',
+            'bg-zinc-400': status() === 'On Hold',
+          }"
+        ></span>
+
+        {{ status() }}
+      </span>
+    </div>
+  }
 
   <!-- Project Title -->
   <h1 class="mb-5 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -14,7 +39,46 @@
   </h1>
 
   <!-- Project Overview -->
-  <p class="max-w-3xl text-base leading-8 text-zinc-400">
+  <p class="mb-6 max-w-3xl text-base leading-8 text-zinc-400">
     {{ overview() }}
   </p>
+
+  <!-- Project Links -->
+  <div class="flex flex-wrap items-center gap-3">
+    @if (liveUrl()) {
+      <a
+        [href]="liveUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400"
+      >
+        <lucide-icon [img]="ExternalLink" [size]="16" />
+        Live Demo
+      </a>
+    }
+
+    @if (frontendUrl()) {
+      <a
+        [href]="frontendUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/5 hover:text-white"
+      >
+        <lucide-icon [img]="Github" [size]="16" />
+        Frontend
+      </a>
+    }
+
+    @if (backendUrl()) {
+      <a
+        [href]="backendUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/5 hover:text-white"
+      >
+        <lucide-icon [img]="Github" [size]="16" />
+        Backend
+      </a>
+    }
+  </div>
 </header>

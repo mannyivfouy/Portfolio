@@ -2,7 +2,14 @@
   <main class="min-h-screen bg-[#09090b] text-zinc-100">
     <div class="mx-auto max-w-6xl px-6 py-20">
       <!-- Project Header -->
-      <app-project-detail-header [title]="detail.title" [overview]="detail.overview" />
+      <app-project-detail-header
+        [title]="detail.title"
+        [overview]="detail.overview"
+        [frontendUrl]="detail.frontendUrl"
+        [backendUrl]="detail.backendUrl"
+        [liveUrl]="detail.liveUrl"
+        [status]="detail.status"
+      />
 
       <!-- Project Gallery -->
       <app-project-detail-gallery [screenshots]="detail.screenshots" />
