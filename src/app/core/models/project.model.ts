@@ -6,9 +6,6 @@ export interface Project {
   image: string;
   category: string;
   technologies: string[];
-  frontendUrl?: string;
-  backendUrl?: string;
-  liveUrl?: string;
   featured: boolean;
   status?: ProjectStatus
 }

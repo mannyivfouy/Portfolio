@@ -125,6 +125,9 @@ export const PROJECT_DETAILS: ProjectDetailModel[] = [
       'assets/images/projects/pos/login-page.png',
       'assets/images/projects/pos/pos-inventory.png',
     ],
+    frontendUrl: 'https://github.com/mannyivfouy/POS_UI_Angular',
+    backendUrl: 'https://github.com/mannyivfouy/POS_API_Express',
+    status: 'On Hold'
   },
   {
     title: 'School Website',
@@ -189,5 +192,7 @@ export const PROJECT_DETAILS: ProjectDetailModel[] = [
       'assets/images/projects/school-website/academics.png',
       'assets/images/projects/school-website/academic-detail.png',
     ],
+    frontendUrl: 'https://github.com/mannyivfouy/School_Website',
+    status: 'Completed'
   },
 ];

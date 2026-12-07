@@ -5,7 +5,7 @@ export interface ProjectFeature {
 
 export interface ProjectTechnology {
   name: string;
-  icon?: string
+  icon?: string;
 }
 
 export interface ProjectChallenge {
@@ -13,8 +13,10 @@ export interface ProjectChallenge {
   solution: string;
 }
 
+export type ProjectStatus = 'Completed' | 'In Progress' | 'On Hold';
+
 export interface ProjectDetailModel {
-  title: string
+  title: string;
   slug: string;
   overview: string;
   purpose: string;
@@ -24,4 +26,8 @@ export interface ProjectDetailModel {
   challenges?: ProjectChallenge[];
   learnings: string[];
   screenshots: string[];
+  frontendUrl?: string;
+  backendUrl?: string;
+  liveUrl?: string;
+  status?: ProjectStatus;
 }
